@@ -2,10 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:scholar_alert_app/models/scholarship_model.dart';
 import 'package:scholar_alert_app/widgets/scholarship_card.dart';
 
+// The central hub of the application where users discover scholarships
 class HomeScreen extends StatefulWidget {
-  final List<Scholarship> scholarships;
-  final Function(Scholarship) onToggleSaved;
-  final Function(Scholarship) onSubmit;
+  final List<Scholarship> scholarships; // Live list of available scholarships
+  final Function(Scholarship) onToggleSaved; // Logical callback for bookmarking
+  final Function(Scholarship) onSubmit; // Logical callback for initiating an application
 
   const HomeScreen({
     super.key,
@@ -19,27 +20,33 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  String _selectedFilter = 'All';
+  String _selectedFilter = 'All'; // State to manage current category filtering
 
   @override
   Widget build(BuildContext context) {
+    // Dynamic filtering logic to render only matching scholarships
     final filteredScholarships = _selectedFilter == 'All'
         ? widget.scholarships
         : widget.scholarships.where((s) => s.category == _selectedFilter).toList();
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF3E5F5),
+      backgroundColor: const Color(0xFFF3E5F5), // Global light purple background theme
       body: Column(
         children: [
-          _buildHeader(),
-          _buildFilterChips(),
+          _buildHeader(), // Stylized top bar with branding and search
+          _buildFilterChips(), // Category selection interface
           Expanded(
             child: ListView.builder(
               padding: const EdgeInsets.symmetric(horizontal: 8.0),
               itemCount: filteredScholarships.length,
               itemBuilder: (context, index) {
                 final scholarship = filteredScholarships[index];
-                return ScholarshipCard(scholarship: scholarship, onToggleSaved: widget.onToggleSaved, onSubmit: widget.onSubmit);
+                // Render individual summary cards for each scholarship
+                return ScholarshipCard(
+                  scholarship: scholarship, 
+                  onToggleSaved: widget.onToggleSaved, 
+                  onSubmit: widget.onSubmit
+                );
               },
             ),
           ),
@@ -48,6 +55,7 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
+  /// Builds the top branding container with university details and search bar
   Widget _buildHeader() {
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 50, 16, 16),
@@ -61,6 +69,7 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       child: Column(
         children: [
+          // Row containing university logo and app name
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
@@ -86,9 +95,10 @@ class _HomeScreenState extends State<HomeScreen> {
             ],
           ),
           const SizedBox(height: 16),
+          // Search functionality for finding specific scholarships by title
           TextField(
             decoration: InputDecoration(
-              hintText: 'Search...',
+              hintText: 'Search scholarships...',
               prefixIcon: const Icon(Icons.search, color: Colors.grey),
               suffixIcon: const Icon(Icons.mic, color: Colors.grey),
               filled: true,
@@ -105,6 +115,7 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
+  /// Builds selectable chips to filter the list by fund type
   Widget _buildFilterChips() {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 12.0, horizontal: 16.0),
@@ -118,9 +129,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   selected: _selectedFilter == filter,
                   onSelected: (selected) {
                     if (selected) {
-                      setState(() {
-                        _selectedFilter = filter;
-                      });
+                      setState(() => _selectedFilter = filter);
                     }
                   },
                 ))

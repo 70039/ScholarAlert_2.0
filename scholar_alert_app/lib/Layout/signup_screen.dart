@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:scholar_alert_app/services/firebase_service.dart';
 
+// Screen allowing new users to create an account by providing basic info
 class SignUpScreen extends StatefulWidget {
   const SignUpScreen({super.key});
 
@@ -9,6 +10,7 @@ class SignUpScreen extends StatefulWidget {
 }
 
 class _SignUpScreenState extends State<SignUpScreen> {
+  // Form handling state and text controllers
   final _formKey = GlobalKey<FormState>();
   final _nameController = TextEditingController();
   final _matricController = TextEditingController();
@@ -16,6 +18,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
   final _passwordController = TextEditingController();
   final _confirmPasswordController = TextEditingController();
   
+  // UI visibility flags
   bool _isPasswordVisible = false;
   bool _isConfirmPasswordVisible = false;
   final FirebaseService _firebaseService = FirebaseService();
@@ -24,6 +27,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
+        // Background gradient branding consistent with the login screen
         decoration: const BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topLeft,
@@ -39,6 +43,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
+                  // Icon indicating registration action
                   const CircleAvatar(
                     radius: 40,
                     backgroundColor: Colors.black,
@@ -50,12 +55,14 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold, color: Colors.black),
                   ),
                   const SizedBox(height: 32.0),
+                  // Render input fields for personal details
                   _buildTextField('Full Name', Icons.person_outline, _nameController),
                   const SizedBox(height: 16.0),
                   _buildTextField('Matric Number', Icons.badge_outlined, _matricController),
                   const SizedBox(height: 16.0),
                   _buildTextField('Email (@ocean.umt.edu.my)', Icons.email_outlined, _emailController),
                   const SizedBox(height: 16.0),
+                  // Primary Password Input
                   TextFormField(
                     controller: _passwordController,
                     obscureText: !_isPasswordVisible,
@@ -73,6 +80,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     validator: (v) => v!.length < 6 ? 'Password must be at least 6 characters' : null,
                   ),
                   const SizedBox(height: 16.0),
+                  // Confirm Password Input with matching validation
                   TextFormField(
                     controller: _confirmPasswordController,
                     obscureText: !_isConfirmPasswordVisible,
@@ -94,6 +102,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     },
                   ),
                   const SizedBox(height: 32.0),
+                  // Submit Registration Button
                   SizedBox(
                     width: double.infinity,
                     child: ElevatedButton(
@@ -106,6 +115,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       child: const Text('Sign Up', style: TextStyle(fontSize: 18, color: Colors.white)),
                     ),
                   ),
+                  // Navigation link back to Login
                   TextButton(
                     onPressed: () => Navigator.pop(context),
                     child: const Text('Already have an account? Login', style: TextStyle(color: Colors.black)),
@@ -119,6 +129,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
     );
   }
 
+  // Communicates with Firebase to create a new user record and initial profile
   void _handleSignUp() async {
     if (_formKey.currentState!.validate()) {
       try {
@@ -135,6 +146,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
           },
         );
         
+        // Log out immediately to force user to sign in formally
         await _firebaseService.logOut();
 
         if (mounted) {
@@ -151,6 +163,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
     }
   }
 
+  /// Helper widget to build consistent text input fields
   Widget _buildTextField(String hint, IconData icon, TextEditingController controller) {
     return TextFormField(
       controller: controller,

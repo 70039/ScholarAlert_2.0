@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:scholar_alert_app/services/firebase_service.dart';
 
+// Entry point for existing users to authenticate
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 
@@ -9,17 +10,22 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
+  // Form handling state
   final _formKey = GlobalKey<FormState>();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
+  
+  // UI visibility state
   bool _isPasswordVisible = false;
   bool _isLoading = false;
+  
   final FirebaseService _firebaseService = FirebaseService();
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
+        // Background gradient branding
         decoration: const BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topLeft,
@@ -35,6 +41,7 @@ class _LoginScreenState extends State<LoginScreen> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
+                  // App Branding Logo
                   const CircleAvatar(
                     radius: 40,
                     backgroundColor: Colors.black,
@@ -47,6 +54,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold, color: Colors.black),
                   ),
                   const SizedBox(height: 8.0),
+                  // Navigation link to Sign Up screen
                   GestureDetector(
                     onTap: () => Navigator.pushNamed(context, '/signup'),
                     child: RichText(
@@ -63,6 +71,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                   ),
                   const SizedBox(height: 32.0),
+                  // Email Input Field
                   TextFormField(
                     controller: _emailController,
                     decoration: InputDecoration(
@@ -75,6 +84,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     validator: (v) => v!.isEmpty ? 'Please enter your email' : null,
                   ),
                   const SizedBox(height: 16.0),
+                  // Password Input Field with Visibility Toggle
                   TextFormField(
                     controller: _passwordController,
                     obscureText: !_isPasswordVisible,
@@ -92,6 +102,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     validator: (v) => v!.isEmpty ? 'Please enter your password' : null,
                   ),
                   const SizedBox(height: 32.0),
+                  // Login Execution Button
                   SizedBox(
                     width: double.infinity,
                     child: ElevatedButton(
@@ -115,12 +126,13 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 
+  // Communicates with Firebase to authenticate user
   void _handleLogin() async {
     if (_formKey.currentState!.validate()) {
       setState(() => _isLoading = true);
       try {
         await _firebaseService.logIn(_emailController.text.trim(), _passwordController.text);
-        if (mounted) Navigator.pushReplacementNamed(context, '/main');
+        if (mounted) Navigator.pushReplacementNamed(context, '/main'); // Move to Home on success
       } catch (e) {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Login Failed: $e')));

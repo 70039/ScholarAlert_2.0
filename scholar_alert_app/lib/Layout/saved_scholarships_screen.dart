@@ -21,7 +21,7 @@ class SavedScholarshipsScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: const CommonHeader(),
-      backgroundColor: const Color(0xFFF3E5F5), // Light purple background
+      backgroundColor: const Color(0xFFF3E5F5),
       body: savedScholarships.isEmpty
           ? _buildEmptyState()
           : _buildSavedList(savedScholarships),
